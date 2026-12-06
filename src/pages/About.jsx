@@ -1,58 +1,6 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-
-import { skills } from "../constants";
-
-
-const printName = (str) => str.length > 8 ? str.slice(0, 5) + "..." : str
-
-const PopControl = ({ skill, open, onToggle }) =>
-  <div className="pop-container relative">
-    <button
-      type="button"
-      className='block-container w-20 h-20'
-      aria-expanded={open}
-      aria-label={skill.name}
-      onClick={onToggle}
-      onBlur={() => open && onToggle()}
-    >
-      <div className='btn-back rounded-xl' />
-      <div className='btn-front rounded-xl flex justify-center items-center'>
-        <img
-          src={skill.imageUrl}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          width="40"
-          height="40"
-          className='w-1/2 h-1/2 object-contain'
-        />
-      </div>
-    </button>
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          role="tooltip"
-          initial={{ scale: 0, y: 25, opacity: 0 }}
-          animate={{ scale: 1, y: 0, opacity: 1 }}
-          exit={{ scale: 0, y: 25, opacity: 0 }}
-          className='absolute left-1/2 -translate-x-1/2 bottom-full mb-2 w-64 z-20 rounded-lg shadow-lg bg-black-500 border border-gray-300 p-2 text-sm text-gray-300'
-          style={{ originY: 1 }}
-        >
-          <span className='font-bold blue-gradient_text'>{skill.name}</span> <br />
-          - <span className='text-gray-500 font-bold'>{skill.type}</span>
-          <hr className="my-2 border-gray-300 " />
-          <p>{skill.myExperience}</p>
-        </motion.div>
-      )}
-    </AnimatePresence>
-    <span className='text-blue-300 pb-4 font-bold text-xl'>{printName(skill.name)}</span>
-  </div>
-
+import { skillGroups } from "../constants";
 
 const About = () => {
-  const [openSkill, setOpenSkill] = useState(null);
-
   return (
     <section className='max-container' id="about">
       <h1 className='head-text'>
@@ -70,20 +18,35 @@ const About = () => {
         </p>
       </div>
 
-      <div className='py-16 flex flex-col'>
+      <div className='py-16'>
         <h2 className='subhead-text'>My Skills</h2>
-        <div className='mt-16 flex flex-wrap gap-12'>
-          {skills.map((skill) => (
-            <PopControl
-              key={skill.name}
-              skill={skill}
-              open={openSkill === skill.name}
-              onToggle={() => setOpenSkill(openSkill === skill.name ? null : skill.name)}
-            />
+        <div className='mt-10 grid md:grid-cols-2 gap-10'>
+          {skillGroups.map((group) => (
+            <div key={group.title}>
+              <h3 className='text-xl font-bold text-blue-300'>{group.title}</h3>
+              <p className='mt-2 text-gray-300'>{group.shipped}</p>
+              <ul className='mt-4 flex flex-wrap gap-3 list-none'>
+                {group.skills.map((skill) => (
+                  <li key={skill.name} className='flex items-center gap-2 rounded-lg border border-slate-600 p-2 pr-3 text-white-100'>
+                    <span className='rounded bg-white p-1'>
+                      <img
+                        src={skill.imageUrl}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        width="24"
+                        height="24"
+                        className='w-6 h-6 object-contain'
+                      />
+                    </span>
+                    {skill.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
       </div>
-
     </section>
   );
 };

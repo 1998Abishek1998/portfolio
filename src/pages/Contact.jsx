@@ -2,6 +2,7 @@ import emailjs from "@emailjs/browser";
 import { lazy, Suspense, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 
+import { email } from "../constants";
 import useAlert from "../hooks/useAlert";
 import { Alert, Footer } from "../components";
 import Recaptcha from '../components/Recaptcha';
@@ -36,7 +37,7 @@ const Contact = () => {
           from_name: form.name,
           to_name: "Abishek Timsina",
           from_email: form.email,
-          to_email: "timabishek98@gmail.com",
+          to_email: email,
           message: form.message,
         },
         import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
@@ -87,6 +88,9 @@ const Contact = () => {
 
           <div className='flex-1 min-w-[50%] flex flex-col'>
             <h1 className='head-text'>Get in Touch</h1>
+            <p className='mt-4 text-white-100'>
+              Email me at <a href={`mailto:${email}`} className='underline'>{email}</a>, or use the form.
+            </p>
 
             <form
               ref={formRef}
