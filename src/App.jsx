@@ -2,6 +2,7 @@ import { MotionConfig } from "framer-motion";
 import { About, Contact, Home } from "./pages";
 import Parallax from './components/parallax/Parallax'
 import Layout from './components/Layout';
+import CaseStudies from './pages/CaseStudies'
 import Projects from './pages/Project/Projects'
 import Experience from './components/Experience';
 
@@ -13,6 +14,7 @@ const App = () => {
           <Home />
           <About />
           <Parallax />
+          <CaseStudies />
           <Projects />
           <Experience />
           <Contact />

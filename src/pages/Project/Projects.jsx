@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./project.scss";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import Chips from '../../components/Chips';
 import { projects } from '../../constants';
 
 const desktopQuery = window.matchMedia('(min-width: 1024px)');
@@ -26,10 +27,7 @@ const Single = ({ item, index }) => {
 
   return (
     <section
-      style={{
-        height: '45vh',
-        overflow: 'hidden'
-      }}
+      className='lg:h-[45vh] overflow-hidden'
     >
       <div className="container">
         <div className="wrapper">
@@ -39,7 +37,8 @@ const Single = ({ item, index }) => {
           <motion.div className={transform ? 'textContainer' : 'noTransFormText'} style={transform && !reducedMotion ? { y } : {}}>
             <h2>{item.title}</h2>
             <p>{item.desc}</p>
-            <div className='flex justify-between items-center'>
+            <Chips items={item.tech} />
+            <div className='flex gap-3 items-center'>
               {
                 item.gitUrl.length ?
                   <a href={item.gitUrl} target='_blank' rel='noopener noreferrer' className='btn inline-block'>
@@ -65,10 +64,10 @@ const Projects = () => {
   const ref = useRef();
 
   return (
-    <div className="max-container-project portfolio" ref={ref} id="project">
+    <div className="max-container-project portfolio" ref={ref}>
       <div className="progress">
         <h1 className='flex items-center justify-center m-3 head-text'>
-          My{" "}
+          Side&nbsp;
           <span className='blue-gradient_text drop-shadow font-semibold'>
             Projects
           </span>

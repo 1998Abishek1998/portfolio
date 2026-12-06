@@ -55,10 +55,15 @@ const Hero = () => {
             Full-Stack <br /> Web Developer
           </motion.h1>
           <motion.div variants={textVariants}>
-            <motion.div variants={textVariants}>
-              A JavaScript enthusiast with a passion for crafting dynamic and interactive web experiences. Equipped with expertise in a variety of JavaScript frameworks, libraries, and tools.
-            </motion.div>
+            Full-stack engineer building logistics &amp; payment systems at scale. 4+ years shipping React, Node/Nest and AWS in production.
           </motion.div>
+          <motion.div variants={textVariants} className="heroActions">
+            <a href="#project" className="btn">View Work</a>
+            <a href="/abishek-timsina-resume.pdf" download className="btn">Download Résumé (PDF)</a>
+          </motion.div>
+          <motion.p variants={textVariants} className="availability">
+            Open to roles – Remote / Kathmandu
+          </motion.p>
         </motion.div>
       </div>
       <motion.div

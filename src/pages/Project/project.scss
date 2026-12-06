@@ -86,6 +86,11 @@
         gap: 10px;
         justify-content: center;
         align-items: center;
+        text-align: center;
+
+        ul {
+          justify-content: center;
+        }
 
         h2{
           font-size: 15px;
