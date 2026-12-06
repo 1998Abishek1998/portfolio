@@ -1,13 +1,19 @@
 import emailjs from "@emailjs/browser";
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
+import { useInView } from "framer-motion";
 
 import useAlert from "../hooks/useAlert";
 import { Alert, Footer } from "../components";
-import EarthCanvas from '../components/canvas/EarthCanvas';
 import Recaptcha from '../components/Recaptcha';
+
+// Decorative: if the chunk fails to load, render nothing instead of crashing the page.
+const EarthCanvas = lazy(() => import('../components/canvas/EarthCanvas').catch(() => ({ default: () => null })));
 
 const Contact = () => {
   const formRef = useRef();
+  const earthRef = useRef();
+  const earthNear = useInView(earthRef, { once: true, margin: "300px" });
+  const earthInView = useInView(earthRef);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [loading, setLoading] = useState(false);
   const [verified, setVerified] = useState(false);
@@ -139,8 +145,8 @@ const Contact = () => {
             </form>
           </div>
 
-          <div className='w-full lg:h-auto md:h-[550px] h-[350px]'>
-            <EarthCanvas />
+          <div ref={earthRef} className='w-full lg:h-auto md:h-[550px] h-[350px]'>
+            {earthNear && <Suspense fallback={null}><EarthCanvas inView={earthInView} /></Suspense>}
           </div>
         </div>
       </div>

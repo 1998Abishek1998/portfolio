@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import "./project.scss";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { projects } from '../../constants';
 
 const desktopQuery = window.matchMedia('(min-width: 1024px)');
 
 const Single = ({ item, index }) => {
   const ref = useRef();
+
+  const reducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -32,9 +34,9 @@ const Single = ({ item, index }) => {
       <div className="container">
         <div className="wrapper">
           <div className="imageContainer" ref={ref}>
-            <img src={item.img} alt={`${item.title} screenshot`} loading="lazy" />
+            <img src={item.img} alt={`${item.title} screenshot`} loading="lazy" decoding="async" width="1200" height="584" />
           </div>
-          <motion.div className={transform ? 'textContainer' : 'noTransFormText'} style={transform ? { y } : {}}>
+          <motion.div className={transform ? 'textContainer' : 'noTransFormText'} style={transform && !reducedMotion ? { y } : {}}>
             <h2>{item.title}</h2>
             <p>{item.desc}</p>
             <div className='flex justify-between items-center'>

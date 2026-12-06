@@ -3,7 +3,7 @@ import {
   VerticalTimeline,
   VerticalTimelineElement,
 } from "react-vertical-timeline-component";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 import "react-vertical-timeline-component/style.min.css";
 
@@ -27,6 +27,10 @@ const ExperienceCard = ({ experience }) => {
           <img
             src={experience.icon}
             alt={experience.company_name}
+            loading="lazy"
+            decoding="async"
+            width="36"
+            height="36"
             className='w-[60%] h-[60%] object-contain'
           />
         </div>
@@ -57,6 +61,8 @@ const ExperienceCard = ({ experience }) => {
 };
 
 const Experience = () => {
+  const reducedMotion = useReducedMotion();
+
   return (
     <>
       <motion.div variants={textVariant()}>
@@ -69,7 +75,7 @@ const Experience = () => {
       </motion.div>
 
       <div className='mt-20 flex flex-col'>
-        <VerticalTimeline>
+        <VerticalTimeline animate={!reducedMotion}>
           {experiences.map((experience, index) => (
             <ExperienceCard
               key={`experience-${index}`}

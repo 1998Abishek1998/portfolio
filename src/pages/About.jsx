@@ -21,6 +21,10 @@ const PopControl = ({ skill, open, onToggle }) =>
         <img
           src={skill.imageUrl}
           alt=""
+          loading="lazy"
+          decoding="async"
+          width="40"
+          height="40"
           className='w-1/2 h-1/2 object-contain'
         />
       </div>
@@ -67,7 +71,7 @@ const About = () => {
       </div>
 
       <div className='py-16 flex flex-col'>
-        <h3 className='subhead-text'>My Skills</h3>
+        <h2 className='subhead-text'>My Skills</h2>
         <div className='mt-16 flex flex-wrap gap-12'>
           {skills.map((skill) => (
             <PopControl

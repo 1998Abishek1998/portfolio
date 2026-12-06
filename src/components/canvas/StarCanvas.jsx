@@ -1,12 +1,16 @@
-import { useState, useRef, Suspense } from "react";
+import { useState, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Points, PointMaterial, Preload } from "@react-three/drei";
+import { Points, PointMaterial } from "@react-three/drei";
+import { useReducedMotion } from "framer-motion";
 import * as random from "maath/random/dist/maath-random.esm";
 
-const Stars = (props) => {
+const isMobile = window.innerWidth <= 700;
+// Array length must be a multiple of 3 (x, y, z), otherwise maath produces NaN positions.
+const STAR_COUNT = isMobile ? 200 : 500;
+
+const Stars = () => {
   const ref = useRef();
-  const [sphere] = useState(() => random.inSphere(new Float32Array(5000), { radius: 1.2 }));
-  const innerWidth = window.innerWidth
+  const [sphere] = useState(() => random.inSphere(new Float32Array(STAR_COUNT * 3), { radius: 1.2 }));
 
   useFrame((_state, delta) => {
     ref.current.rotation.x -= delta / 10;
@@ -15,11 +19,11 @@ const Stars = (props) => {
 
   return (
     <group rotation={[0, 0, Math.PI / 4]}>
-      <Points ref={ref} positions={sphere} stride={3} frustumCulled {...props}>
+      <Points ref={ref} positions={sphere} stride={3} frustumCulled>
         <PointMaterial
           transparent
           color='yellow'
-          size={innerWidth > 700 ? 0.002 : 0.001}
+          size={0.006}
           sizeAttenuation={true}
           depthWrite={false}
         />
@@ -28,15 +32,18 @@ const Stars = (props) => {
   );
 };
 
+// The render loop uses requestAnimationFrame, so browsers already pause it in hidden tabs.
 const StarsCanvas = () => {
-  return (
-    <div className='w-full h-auto absolute inset-0 z-[-1]'>
-      <Canvas camera={{ position: [0, 0, 1] }}>
-        <Suspense fallback={null}>
-          <Stars />
-        </Suspense>
+  const reducedMotion = useReducedMotion();
 
-        <Preload all />
+  return (
+    <div className='fixed inset-0 z-[-1]' aria-hidden='true'>
+      <Canvas
+        camera={{ position: [0, 0, 1] }}
+        dpr={[1, 1.5]}
+        frameloop={reducedMotion ? "demand" : "always"}
+      >
+        <Stars />
       </Canvas>
     </div>
   );

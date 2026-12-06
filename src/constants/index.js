@@ -258,7 +258,7 @@ export const projects = [
   {
     id: 5,
     title: "MERN - Social App",
-    img: "https://images.pexels.com/photos/6894528/pexels-photo-6894528.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load",
+    img: "https://images.pexels.com/photos/6894528/pexels-photo-6894528.jpeg?auto=compress&cs=tinysrgb&w=1200",
     desc: "This is a fullstack app created using MERN stack with graphQL. I was entruiged when I learned about graphQL so I tried to use it in this application.",
     gitUrl: "https://github.com/1998Abishek1998/shoppingArea/tree/main",
     liveUrl: ""

@@ -16,6 +16,10 @@ const Footer = () => {
               <img
                 src={link.iconUrl}
                 alt={link.name}
+                loading='lazy'
+                decoding='async'
+                width='24'
+                height='24'
                 className='w-6 h-6 object-contain'
               />
             </a>

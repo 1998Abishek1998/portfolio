@@ -1,10 +1,10 @@
-import vue from './vue.png'
-import nuxt from './nuxt.png'
-import nest from './nest.png'
-import aws from './aws.png'
-import sql from './sql.png'
-import upaya from './upaya.png'
-import mavorion from './mavorion.png'
+import vue from './vue.webp'
+import nuxt from './nuxt.webp'
+import nest from './nest.webp'
+import aws from './aws.webp'
+import sql from './sql.webp'
+import upaya from './upaya.webp'
+import mavorion from './mavorion.webp'
 
 export {
   vue,
