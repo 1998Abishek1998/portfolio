@@ -1,5 +1,5 @@
 import emailjs from "@emailjs/browser";
-import { lazy, Suspense, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 
 import { email } from "../constants";
@@ -10,11 +10,17 @@ import Recaptcha from '../components/Recaptcha';
 
 const EarthCanvas = lazy(() => import('../components/canvas/EarthCanvas'));
 
+const EarthMessage = ({ children }) => (
+  <p className='absolute inset-0 flex items-center justify-center p-8 text-center text-white-100'>{children}</p>
+);
+
 const Contact = () => {
   const formRef = useRef();
   const earthRef = useRef();
-  const earthNear = useInView(earthRef, { once: true, margin: "300px" });
+  const earthNear = useInView(earthRef, { once: true, margin: "1500px" });
   const earthInView = useInView(earthRef);
+  const [earthReady, setEarthReady] = useState(false);
+  const showEarth = useCallback(() => setEarthReady(true), []);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [loading, setLoading] = useState(false);
   const [verified, setVerified] = useState(false);
@@ -151,8 +157,11 @@ const Contact = () => {
             </form>
           </div>
 
-          <div ref={earthRef} className='w-full lg:h-auto md:h-[550px] h-[350px]'>
-            {earthNear && <ErrorBoundary><Suspense fallback={null}><EarthCanvas inView={earthInView} /></Suspense></ErrorBoundary>}
+          <div ref={earthRef} className='relative w-full lg:h-auto md:h-[550px] h-[350px]'>
+            <ErrorBoundary fallback={<EarthMessage>The 3D planet could not load. Refresh the page, or check that WebGL is enabled.</EarthMessage>}>
+              {!earthReady && <EarthMessage>Loading 3D planet...</EarthMessage>}
+              {earthNear && <Suspense fallback={null}><EarthCanvas inView={earthInView} onReady={showEarth} /></Suspense>}
+            </ErrorBoundary>
           </div>
         </div>
       </div>
