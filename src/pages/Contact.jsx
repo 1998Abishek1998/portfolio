@@ -5,10 +5,10 @@ import { useInView } from "framer-motion";
 import { email } from "../constants";
 import useAlert from "../hooks/useAlert";
 import { Alert, Footer } from "../components";
+import ErrorBoundary from '../components/ErrorBoundary';
 import Recaptcha from '../components/Recaptcha';
 
-// Decorative: if the chunk fails to load, render nothing instead of crashing the page.
-const EarthCanvas = lazy(() => import('../components/canvas/EarthCanvas').catch(() => ({ default: () => null })));
+const EarthCanvas = lazy(() => import('../components/canvas/EarthCanvas'));
 
 const Contact = () => {
   const formRef = useRef();
@@ -137,7 +137,9 @@ const Contact = () => {
 
               {
                 form.name.length > 2 && form.email.length > 7 && form.message.length > 5 &&
-                < Recaptcha onChange={onRecapchaChange} />
+                <ErrorBoundary fallback={<p role='alert' className='text-white-100'>The captcha could not load. Please email me instead.</p>}>
+                  <Recaptcha onChange={onRecapchaChange} />
+                </ErrorBoundary>
               }
               <button
                 type='submit'
@@ -150,7 +152,7 @@ const Contact = () => {
           </div>
 
           <div ref={earthRef} className='w-full lg:h-auto md:h-[550px] h-[350px]'>
-            {earthNear && <Suspense fallback={null}><EarthCanvas inView={earthInView} /></Suspense>}
+            {earthNear && <ErrorBoundary><Suspense fallback={null}><EarthCanvas inView={earthInView} /></Suspense></ErrorBoundary>}
           </div>
         </div>
       </div>

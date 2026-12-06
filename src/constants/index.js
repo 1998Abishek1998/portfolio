@@ -178,7 +178,7 @@ export const projects = [
     id: 1,
     title: "WinkleMedia",
     img: winklemedia,
-    desc: "Social platform for companies. Adds company registration, posts and comments to talkhouse, an open-source chat and video call app.",
+    desc: "Social platform for companies by Abishek Timsina: company registration, posts and comments, built on the open-source talkhouse chat and video call app.",
     tech: ["React", "TypeScript", "Node.js", "MongoDB", "Socket.io", "WebRTC"],
     gitUrl: "https://github.com/1998Abishek1998/Final",
     liveUrl: "",
