@@ -1,9 +1,10 @@
 import { useRef } from "react";
 import "./parallax.scss";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 const Parallax = () => {
   const ref = useRef();
+  const reducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -25,18 +26,18 @@ const Parallax = () => {
         ref={ref}
         style={{ background: "linear-gradient(180deg, #111132, #0c0c1d)" }}
       >
-        <motion.h1 style={{ y: yText }}>
+        <motion.h1 style={reducedMotion ? {} : { y: yText }}>
           What I do
         </motion.h1>
         <motion.div className="mountains"></motion.div>
         <motion.div
           className="planets"
           style={{
-            y: yBg,
-            backgroundImage: 'url("/planets.png")',
+            y: reducedMotion ? 0 : yBg,
+            backgroundImage: 'url("/planets.webp")',
           }}
         ></motion.div>
-        <motion.div style={{ x: yBg }} className="stars"></motion.div>
+        <motion.div style={reducedMotion ? {} : { x: yBg }} className="stars"></motion.div>
       </div>
     </section >
   );

@@ -1,7 +1,7 @@
-import beachresort from './beach-resort.png'
-import covid19 from './covid-19.png'
-import trelloclone from './trello-clone.png'
-import winklemedia from './winklemedia.png'
+import beachresort from './beach-resort.webp'
+import covid19 from './covid-19.webp'
+import trelloclone from './trello-clone.webp'
+import winklemedia from './winklemedia.webp'
 
 export {
   beachresort,

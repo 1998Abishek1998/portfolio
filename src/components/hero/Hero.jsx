@@ -1,5 +1,5 @@
 import "./hero.scss";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const textVariants = {
   initial: {
@@ -38,6 +38,8 @@ const sliderVariants = {
 };
 
 const Hero = () => {
+  const reducedMotion = useReducedMotion();
+
   return (
     <div className="hero">
       <div className="wrapper">
@@ -63,12 +65,12 @@ const Hero = () => {
         className="slidingTextContainer"
         variants={sliderVariants}
         initial="initial"
-        animate="animate"
+        animate={reducedMotion ? "initial" : "animate"}
       >
         Just JS
       </motion.div>
       <div className="imageContainer">
-        <img src="/abishek_profile.png" alt="Abishek Timsina" />
+        <img src="/abishek_profile.webp" alt="Abishek Timsina" width="432" height="577" fetchPriority="high" />
       </div>
     </div>
   );
