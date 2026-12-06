@@ -1,17 +1,19 @@
-import React, { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
 import { useReducedMotion } from "framer-motion";
 
-const Earth = () => {
+const Earth = ({ onReady }) => {
   const earth = useGLTF("/planet/earth.glb");
+
+  useEffect(() => onReady(), [onReady]);
 
   return (
     <primitive object={earth.scene} scale={2.5} position-y={0} rotation-y={0} />
   );
 };
 
-const EarthCanvas = ({ inView }) => {
+const EarthCanvas = ({ inView, onReady }) => {
   const reducedMotion = useReducedMotion();
 
   return (
@@ -32,7 +34,7 @@ const EarthCanvas = ({ inView }) => {
           maxPolarAngle={Math.PI / 2}
           minPolarAngle={Math.PI / 2}
         />
-        <Earth />
+        <Earth onReady={onReady} />
 
         <Preload all />
       </Suspense>

@@ -97,6 +97,7 @@ export const experiences = [
     iconBg: "#b7e4c7",
     date: "Jan 2023 - Present",
     points: [
+      "Promoted from Full Stack Developer to Principal Software Engineer in 2025.",
       "Built the server side of a logistics platform: client app, driver app, billing, report generation and sales analysis.",
       "Built the driver matching engine that connects delivery requests with drivers.",
       "Integrated eSewa and Khalti wallet payments.",
