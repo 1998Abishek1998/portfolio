@@ -1,8 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import ErrorBoundary from './ErrorBoundary'
 import Navbar from './Navbar'
 
-// Decorative: if the chunk fails to load, render nothing instead of crashing the page.
-const StarsCanvas = lazy(() => import('./canvas/StarCanvas').catch(() => ({ default: () => null })))
+const StarsCanvas = lazy(() => import('./canvas/StarCanvas'))
 
 const Layout = ({ children }) => {
   // The hero is opaque and fills the first screen, so stars are not visible until the page scrolls.
@@ -14,11 +14,16 @@ const Layout = ({ children }) => {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Sections render after the browser has already tried to jump to the URL hash.
+  useEffect(() => {
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   return (
     <div className='relative z-0'>
       <Navbar />
       {children}
-      {scrolled && <Suspense fallback={null}><StarsCanvas /></Suspense>}
+      {scrolled && <ErrorBoundary><Suspense fallback={null}><StarsCanvas /></Suspense></ErrorBoundary>}
     </div>
   )
 }
