@@ -53,7 +53,7 @@
       }
 
       h1 {
-        font-size: 88px;
+        font-size: clamp(64px, 5.6vw, 80px);
 
         @include tablet {
           font-size: 64px;

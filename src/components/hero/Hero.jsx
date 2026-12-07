@@ -52,7 +52,7 @@ const Hero = () => {
           <motion.h2 variants={textVariants}>Abishek Timsina
           </motion.h2>
           <motion.h1 variants={textVariants}>
-            Full-Stack <br /> Web Developer
+            Senior <br /> Software Engineer
           </motion.h1>
           <motion.div variants={textVariants}>
             Full-stack engineer building logistics &amp; payment systems at scale. 4+ years shipping React, Node/Nest and AWS in production.
