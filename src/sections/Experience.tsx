@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { VerticalTimeline, VerticalTimelineElement } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
-import { education, experiences } from "../content/experience";
+import { experiences } from "../content/experience";
 
 const Experience = () => {
   const reducedMotion = useReducedMotion();
@@ -58,9 +58,6 @@ const Experience = () => {
             </VerticalTimelineElement>
           ))}
         </VerticalTimeline>
-        <p className="text-center text-white-100">
-          <strong>Education:</strong> {education}
-        </p>
       </div>
     </section>
   );

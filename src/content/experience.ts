@@ -55,5 +55,12 @@ export const experiences = [
   },
 ];
 
-export const education =
-  "B.E. in Software Engineering, Nepal College of Information and Technology, 2017 - 2022";
+// Newest first.
+export const education = [
+  {
+    title: "B.E. in Software Engineering",
+    school: "Nepal College of Information and Technology, Lalitpur",
+    date: "2017 - 2022",
+    subjects: "Major: Web Development. Minor: Database Management Systems.",
+  },
+];

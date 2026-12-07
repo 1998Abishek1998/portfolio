@@ -45,7 +45,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Frontend",
-    shipped: "Client-facing logistics apps, responsive and cross-browser.",
+    shipped: "Client-facing web applications, responsive and cross-browser.",
     skills: [
       { name: "React", imageUrl: react },
       { name: "Next.js", imageUrl: nextjs },
@@ -61,7 +61,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Backend & Architecture",
-    shipped: "Event-driven microservices for a logistics platform, talking over gRPC and Kafka.",
+    shipped: "APIs and event-driven microservices, talking over gRPC and Kafka.",
     skills: [
       { name: "Node.js", imageUrl: nodejs },
       { name: "NestJS", imageUrl: nest },
@@ -105,7 +105,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Payments",
-    shipped: "Digital wallet payments, billing and reconciliation for a logistics platform.",
+    shipped: "Digital wallet payments, billing and reconciliation.",
     skills: [],
     more: ["eSewa", "Khalti", "Billing systems", "Financial reconciliation"],
   },

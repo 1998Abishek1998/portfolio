@@ -8,8 +8,9 @@ const About = () => {
 
       <div className="mt-5 flex flex-col gap-3 text-gray-300">
         <p>
-          I design and scale logistics and fintech platforms end to end, with TypeScript/Node.js,
-          Go, Python, React and event-driven microservices.
+          I design, build and scale all kinds of applications end to end, from web apps to backend
+          services, with TypeScript/Node.js, Go, Python, React and event-driven microservices. My
+          main focus is logistics, transportation and fintech platforms.
           <br />
           <br />I have built data-replication pipelines, digital wallet integrations and AWS
           infrastructure. I own systems from architecture through production support, mentor

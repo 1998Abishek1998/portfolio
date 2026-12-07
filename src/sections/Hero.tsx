@@ -43,8 +43,8 @@ const Hero = () => {
             Senior <br /> Software Engineer
           </motion.h1>
           <motion.p variants={textVariants}>
-            Full-stack engineer building logistics &amp; payment systems at scale. 4+ years shipping
-            React, Node/Nest and AWS in production.
+            Full-stack engineer designing and building applications end to end, mainly in logistics,
+            transportation and fintech. 4+ years shipping React, Node/Nest and AWS in production.
           </motion.p>
           <motion.div variants={textVariants} className="flex gap-3">
             <a href="#project" className="btn">
