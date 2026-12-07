@@ -1,0 +1,7 @@
+dist
+package-lock.json
+analysis.md
+resume.html
+playwright-report
+test-results
+.lighthouseci
