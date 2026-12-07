@@ -8,7 +8,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import "react-vertical-timeline-component/style.min.css";
 
 import { textVariant } from '../constants/motion';
-import { currentlyExploring, experiences } from '../constants';
+import { education, experiences } from '../constants';
 import SectionWrapper from './SectionWrapper';
 import { styles } from '../constants/styles';
 
@@ -84,7 +84,7 @@ const Experience = () => {
           ))}
         </VerticalTimeline>
         <p className='text-center text-white-100'>
-          <strong>Currently exploring:</strong> {currentlyExploring}.
+          <strong>Education:</strong> {education}
         </p>
       </div>
     </>

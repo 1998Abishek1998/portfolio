@@ -1,23 +1,31 @@
 import { nuxt, vue, nest, aws, sql, mavorion, upaya } from "../assets/images";
 import { trelloclone, beachresort, winklemedia } from '../assets/images/projects';
+import logo from "../assets/logo.svg";
 import {
-  css,
+  antdesign,
+  django,
+  docker,
   express,
+  firebase,
   git,
   github,
-  html,
+  go,
+  googlecloud,
   javascript,
+  kafka,
   linkedin,
+  mariadb,
   mongodb,
-  motion,
   mui,
   nextjs,
   nodejs,
+  postgresql,
+  python,
   react,
   redux,
   sass,
   tailwindcss,
-  typescript
+  typescript,
 } from "../assets/icons";
 
 export const navLinks = [
@@ -43,96 +51,121 @@ export const email = "timabishek98@gmail.com";
 
 export const skillGroups = [
   {
+    title: "Languages",
+    shipped: "From web interfaces to backend services.",
+    skills: [
+      { name: "TypeScript", imageUrl: typescript },
+      { name: "JavaScript", imageUrl: javascript },
+      { name: "Go", imageUrl: go },
+      { name: "Python", imageUrl: python },
+    ],
+    more: [],
+  },
+  {
     title: "Frontend",
-    shipped: "Logistics and MIS web apps in React, Redux-Saga and Ant Design, plus team projects in Vue 2 and Vue 3.",
+    shipped: "Client-facing logistics apps, responsive and cross-browser.",
     skills: [
       { name: "React", imageUrl: react },
-      { name: "Redux", imageUrl: redux },
       { name: "Next.js", imageUrl: nextjs },
       { name: "Vue.js", imageUrl: vue },
       { name: "Nuxt", imageUrl: nuxt },
-      { name: "TypeScript", imageUrl: typescript },
-      { name: "JavaScript", imageUrl: javascript },
-      { name: "HTML", imageUrl: html },
-      { name: "CSS", imageUrl: css },
-      { name: "Sass", imageUrl: sass },
+      { name: "Redux", imageUrl: redux },
       { name: "Tailwind CSS", imageUrl: tailwindcss },
+      { name: "Sass", imageUrl: sass },
       { name: "Material UI", imageUrl: mui },
-      { name: "Framer Motion", imageUrl: motion },
+      { name: "Ant Design", imageUrl: antdesign },
     ],
+    more: ["Redux Toolkit", "Redux Thunk", "Redux-Saga"],
   },
   {
-    title: "Backend",
-    shipped: "Four NestJS services, and the server side of client and driver apps, billing, reports and driver matching.",
+    title: "Backend & Architecture",
+    shipped: "Event-driven microservices for a logistics platform, talking over gRPC and Kafka.",
     skills: [
       { name: "Node.js", imageUrl: nodejs },
       { name: "NestJS", imageUrl: nest },
       { name: "Express", imageUrl: express },
+      { name: "Django", imageUrl: django },
+      { name: "Kafka", imageUrl: kafka },
     ],
-  },
-  {
-    title: "Cloud & DevOps",
-    shipped: "EC2, ECS, S3, API Gateway, VPC, CloudWatch and Textract, with Docker and scheduled jobs.",
-    skills: [
-      { name: "Amazon Web Services", imageUrl: aws },
-      { name: "Git", imageUrl: git },
-    ],
+    more: ["gRPC", "Gin-Gonic", "Hono", "REST APIs", "WebSockets", "Caching", "Queuing", "Cron jobs"],
   },
   {
     title: "Data",
-    shipped: "A MySQL schema rewrite with scheduled data migrations, and seven MongoDB-backed applications.",
+    shipped: "A change-data-capture pipeline that feeds near-real-time analytics.",
     skills: [
+      { name: "PostgreSQL", imageUrl: postgresql },
       { name: "MySQL", imageUrl: sql },
+      { name: "MariaDB", imageUrl: mariadb },
       { name: "MongoDB", imageUrl: mongodb },
     ],
+    more: ["ClickHouse", "Debezium (CDC)", "Schema design", "Migrations", "Performance tuning"],
+  },
+  {
+    title: "Cloud & DevOps",
+    shipped: "Core infrastructure run on AWS in production.",
+    skills: [
+      { name: "Amazon Web Services", imageUrl: aws },
+      { name: "Google Cloud", imageUrl: googlecloud },
+      { name: "Firebase", imageUrl: firebase },
+      { name: "Docker", imageUrl: docker },
+      { name: "Git", imageUrl: git },
+    ],
+    more: ["S3", "EC2", "CloudWatch", "API Gateway", "CI/CD", "PM2"],
+  },
+  {
+    title: "Payments, AI & Automation",
+    shipped: "Wallet payments and billing, plus document processing with OCR and Claude.",
+    skills: [
+    ],
+    more: ["eSewa", "Khalti", "Billing systems", "Reconciliation", "Claude Sonnet", "Tesseract OCR", "Amazon Textract", "LLM APIs", "n8n"],
   },
 ];
 
-// Newest first.
+// Newest first. Keep in sync with resume.html.
 export const experiences = [
   {
     title: "Principal Software Engineer",
-    company_name: "Upaya",
+    company_name: "Upaya City Cargo",
     icon: upaya,
     iconBg: "#b7e4c7",
-    date: "Jan 2023 - Present",
+    date: "Dec 2022 - Present",
     points: [
-      "Promoted from Full Stack Developer to Principal Software Engineer in 2025.",
-      "Built the server side of a logistics platform: client app, driver app, billing, report generation and sales analysis.",
-      "Built the driver matching engine that connects delivery requests with drivers.",
-      "Integrated eSewa and Khalti wallet payments.",
-      "Automated billing and data migrations with scheduled cron jobs.",
-      "Rewrote database schemas and data structures to make client apps faster.",
-      "Ship with React, Express, NestJS and Hono on AWS, using Docker, caching and Textract.",
-      "Review code and work with design, product and operations teams.",
+      "Promoted from Software Engineer to Principal Software Engineer in 2025.",
+      "Design and maintain core logistics systems (client app, driver app, billing, reports, driver matching and sales analytics) with React, NestJS, Gin-Gonic and Hono.",
+      "Built a change-data-capture pipeline (PostgreSQL WAL, Debezium, ClickHouse) that feeds near-real-time analytics without impacting the transactional database.",
+      "Architected event-driven microservices with gRPC and Kafka for reliable, low-latency communication between servers.",
+      "Integrated eSewa and Khalti wallet payments and automated billing data sync with cron jobs, reducing manual reconciliation work.",
+      "Applied OCR (Tesseract, AWS Textract) and Claude Sonnet in document-processing workflows, and operate core infrastructure on AWS.",
+      "Led schema refactoring, scaling strategy and data archiving to keep the platform fast as transaction volume grew.",
+      "Mentor developers, lead code reviews and set quality standards across the engineering team.",
     ],
   },
   {
-    title: "Web Developer",
-    company_name: "Mavorion",
+    title: "Web / React Developer",
+    company_name: "Mavorion Systems",
     icon: mavorion,
     iconBg: "#fbc3bc",
-    date: "Jan 2022 - Dec 2022",
+    date: "Oct 2021 - Dec 2022",
     points: [
-      "Built and maintained web applications with React, Ant Design and Redux-Saga.",
-      "Led the logistics app for a quarter, through its deployment.",
-      "Delivered responsive, cross-browser interfaces.",
-      "Worked with AWS S3, EC2, CloudWatch and CI/CD.",
+      "Developed and maintained a logistics web application with React, Redux-Saga, Sass and Ant Design.",
+      "Led the deployment phase of the product, managing release cycles and production readiness checks.",
+      "Built responsive, cross-browser UIs and worked with AWS (S3, EC2, CloudWatch) in production.",
     ],
   },
   {
-    title: "Web Developer Intern",
-    company_name: "Mavorion",
-    icon: mavorion,
-    iconBg: "#accbe1",
-    date: "Aug 2021 - Dec 2021",
+    title: "Freelance Full Stack Developer",
+    company_name: "Self-employed, Remote",
+    icon: logo,
+    iconBg: "#1D2235",
+    date: "Apr 2021 - Present",
     points: [
-      "Trained on an MIS system and a logistics system, applying prior MERN stack experience to React work.",
+      "Built a B2B e-commerce platform end to end with React, Redux, Node.js/Express, MongoDB and MySQL.",
+      "Migrated legacy CSV and Excel data into relational database schemas, and built event-driven backend services for clients.",
     ],
   },
 ];
 
-export const currentlyExploring = "Kafka, Kubernetes, and deploying and scaling applications";
+export const education = "B.E. in Software Engineering, Nepal College of Information and Technology, 2017 - 2022";
 
 export const socialLinks = [
   {
@@ -149,28 +182,36 @@ export const socialLinks = [
 
 export const caseStudies = [
   {
+    title: "Real-time analytics pipeline",
+    problem: "Analytics needed fresh data, without slowing down the database that runs the business.",
+    flow: ["PostgreSQL WAL", "Debezium", "ClickHouse", "Analytics"],
+    work: "Built a change-data-capture pipeline that replicates changes out of the transactional database.",
+    result: "Near-real-time analytics with no impact on the transactional database.",
+    tech: ["PostgreSQL", "Debezium", "ClickHouse"],
+  },
+  {
     title: "Driver matching engine",
     problem: "A delivery request is only useful once the right driver has it.",
     flow: ["Client app", "API", "Matching engine", "Driver app"],
     work: "Built the matching engine and the server side of the two apps it connects.",
     result: "Customers and drivers work through one connected system.",
-    tech: ["Node.js", "NestJS", "MySQL"],
+    tech: ["Node.js", "NestJS"],
   },
   {
     title: "Billing and wallet payments",
     problem: "Customers need accurate bills on schedule, and a local way to pay.",
     flow: ["Client app", "Billing system", "eSewa / Khalti"],
-    work: "Built the billing system, moved recurring billing into cron jobs and integrated both wallets.",
-    result: "Billing runs on a schedule, and customers can pay with the wallets they already use.",
+    work: "Built the billing system, automated billing data sync with cron jobs and integrated both wallets.",
+    result: "Less manual reconciliation work, and customers can pay with the wallets they already use.",
     tech: ["Node.js", "Cron", "eSewa", "Khalti"],
   },
   {
     title: "Database schema rewrite",
-    problem: "The original data structure was slowing down the apps that read from it.",
+    problem: "Growing transaction volume puts pressure on the original data structure.",
     flow: ["Old schema", "Migration jobs", "New schema", "Client apps"],
-    work: "Redesigned the schemas around what the apps read, and moved data across with scheduled jobs.",
-    result: "A faster, smoother experience in the client apps.",
-    tech: ["MySQL", "Cron", "Caching"],
+    work: "Led the schema refactoring, scaling strategy and structured data archiving.",
+    result: "The platform stayed fast as transaction volume grew.",
+    tech: ["Schema design", "Migrations", "Data archiving"],
   },
 ];
 

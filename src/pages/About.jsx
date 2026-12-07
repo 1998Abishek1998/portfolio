@@ -1,3 +1,4 @@
+import Chips from "../components/Chips";
 import { skillGroups } from "../constants";
 
 const About = () => {
@@ -11,10 +12,10 @@ const About = () => {
 
       <div className='mt-5 flex flex-col gap-3 text-gray-300'>
         <p>
-          With proficiency in popular frameworks like React, Vue, Nuxt and Next, I excel at architecting intuitive user interfaces and optimizing performance for seamless user interactions. Leveraging tools such as Webpack, Babel, and ESLint, I ensure code quality, maintainability, and compatibility across different environments.
+          I design and scale logistics and fintech platforms end to end, with TypeScript/Node.js, Go, Python, React and event-driven microservices.
           <br />
           <br />
-          Additionally, my familiarity with Node.js enables me to develop full-stack applications, empowering me to seamlessly integrate front-end and back-end functionalities. Whether it's RESTful APIs, real-time communication with WebSocket, or serverless architectures with AWS Lambda, I thrive in creating cohesive solutions that deliver value to users.
+          I have built data-replication pipelines, digital wallet integrations and AWS infrastructure. I own systems from architecture through production support, mentor developers and lead code reviews.
         </p>
       </div>
 
@@ -24,8 +25,8 @@ const About = () => {
           {skillGroups.map((group) => (
             <div key={group.title}>
               <h3 className='text-xl font-bold text-blue-300'>{group.title}</h3>
-              <p className='mt-2 text-gray-300'>{group.shipped}</p>
-              <ul className='mt-4 flex flex-wrap gap-3 list-none'>
+              <p className='mt-2 mb-4 text-gray-300'>{group.shipped}</p>
+              <ul className='mb-4 flex flex-wrap gap-3 list-none empty:hidden'>
                 {group.skills.map((skill) => (
                   <li key={skill.name} className='flex items-center gap-2 rounded-lg border border-slate-600 p-2 pr-3 text-white-100'>
                     <span className='rounded bg-white p-1'>
@@ -43,6 +44,7 @@ const About = () => {
                   </li>
                 ))}
               </ul>
+              {group.more.length > 0 && <Chips items={group.more} />}
             </div>
           ))}
         </div>
