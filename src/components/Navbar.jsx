@@ -1,3 +1,4 @@
+import CommandPalette from './CommandPalette';
 import { navLinks } from "../constants";
 import { useState } from 'react';
 import { styles } from '../constants/styles';
@@ -29,7 +30,7 @@ const Navbar = () => {
           </p>
         </a>
 
-        <ul className='list-none hidden sm:flex flex-row gap-10'>
+        <ul className='list-none hidden sm:flex flex-row gap-10 ml-auto mr-8'>
           {navLinks.map((nav) => (
             <li
               key={nav.id}
@@ -41,6 +42,8 @@ const Navbar = () => {
             </li>
           ))}
         </ul>
+
+        <CommandPalette />
 
         <div className='sm:hidden flex flex-1 justify-end items-center'>
           <button
