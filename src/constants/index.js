@@ -48,6 +48,7 @@ export const navLinks = [
 ];
 
 export const email = "timabishek98@gmail.com";
+export const resumeUrl = "/abishek-timsina-resume.pdf";
 
 export const skillGroups = [
   {
@@ -179,6 +180,35 @@ export const socialLinks = [
     link: 'https://www.linkedin.com/in/abishek-timsina-795a89220/',
   }
 ];
+
+export const architecture = {
+  nodes: {
+    client: { name: "Client app", x: 20, y: 7, detail: "Where customers use the platform. I design and maintain it as one of the core logistics systems.", tech: ["React"] },
+    driver: { name: "Driver app", x: 80, y: 7, detail: "Where drivers work with deliveries. I design and maintain it as one of the core logistics systems.", tech: ["NestJS", "Hono"] },
+    services: { name: "Core services", x: 50, y: 28, detail: "The server side of the platform, split into microservices. I architected them to be event-driven.", tech: ["NestJS", "Gin-Gonic", "Hono"] },
+    documents: { name: "Document processing", x: 16, y: 28, detail: "I applied OCR and Claude Sonnet inside document-processing workflows.", tech: ["Tesseract", "AWS Textract", "Claude Sonnet"] },
+    wallets: { name: "eSewa / Khalti", x: 84, y: 28, detail: "I integrated both digital wallets, so customers can pay with what they already use.", tech: ["eSewa", "Khalti"] },
+    matching: { name: "Driver matching", x: 16, y: 50, detail: "The engine that connects delivery requests with drivers.", tech: ["Node.js", "NestJS"] },
+    bus: { name: "Kafka + gRPC", x: 50, y: 50, detail: "How services talk to each other. I used both for reliable, low-latency server-to-server communication.", tech: ["Kafka", "gRPC"] },
+    billing: { name: "Billing + cron jobs", x: 84, y: 50, detail: "I automated billing data sync with scheduled jobs, which reduced manual reconciliation work.", tech: ["Cron", "Billing"] },
+    postgres: { name: "PostgreSQL", x: 50, y: 72, detail: "The transactional database. I led schema refactoring, scaling strategy and data archiving to keep it fast as volume grew.", tech: ["PostgreSQL", "Schema design", "Data archiving"] },
+    debezium: { name: "Debezium (CDC)", x: 20, y: 93, detail: "Reads changes from the PostgreSQL write-ahead log, so analytics gets its data without impacting the transactional database.", tech: ["Debezium", "PostgreSQL WAL"] },
+    clickhouse: { name: "ClickHouse analytics", x: 80, y: 93, detail: "Receives the replicated changes and serves near-real-time analytics.", tech: ["ClickHouse"] },
+  },
+  edges: [
+    ["client", "services"],
+    ["driver", "services"],
+    ["services", "documents"],
+    ["services", "bus"],
+    ["bus", "matching"],
+    ["bus", "billing"],
+    ["billing", "wallets"],
+    ["matching", "postgres"],
+    ["billing", "postgres"],
+    ["postgres", "debezium"],
+    ["debezium", "clickhouse"],
+  ],
+};
 
 export const caseStudies = [
   {

@@ -1,5 +1,6 @@
 import "./hero.scss";
 import { motion, useReducedMotion } from "framer-motion";
+import { resumeUrl } from "../../constants";
 
 const textVariants = {
   initial: {
@@ -59,7 +60,7 @@ const Hero = () => {
           </motion.div>
           <motion.div variants={textVariants} className="heroActions">
             <a href="#project" className="btn">View Work</a>
-            <a href="/abishek-timsina-resume.pdf" download className="btn">Download Résumé (PDF)</a>
+            <a href={resumeUrl} download className="btn">Download Résumé (PDF)</a>
           </motion.div>
           <motion.p variants={textVariants} className="availability">
             Open to roles – Remote / Kathmandu

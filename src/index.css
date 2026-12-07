@@ -61,3 +61,16 @@ body:has(.card[data-color="green"]:hover) {
   }
 
 }
+
+.flow-line {
+  stroke: #93c5fd;
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  animation: flow 0.8s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
