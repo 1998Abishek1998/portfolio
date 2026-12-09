@@ -31,6 +31,10 @@
     @apply mx-auto min-h-screen max-w-7xl px-8 pb-12 pt-[100px] sm:px-16 sm:pb-16;
   }
 
+  .card {
+    @apply rounded-xl bg-[#1d1836] p-6 sm:p-8;
+  }
+
   .head-text {
     @apply font-poppins text-2xl font-semibold sm:text-5xl sm:leading-snug;
   }

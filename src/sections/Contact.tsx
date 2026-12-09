@@ -24,14 +24,16 @@ const Contact = () => {
       <div className="mt-20 flex flex-col lg:flex-row">
         <div className="min-w-[50%] flex-1">
           <h2 className="head-text">Get in Touch</h2>
-          <p className="mt-4 text-white-100">
-            Email me at{" "}
-            <a href={`mailto:${email}`} className="underline">
-              {email}
-            </a>
-            , or use the form.
-          </p>
-          <ContactForm />
+          <div className="card mt-4">
+            <p className="text-white-100">
+              Email me at{" "}
+              <a href={`mailto:${email}`} className="underline">
+                {email}
+              </a>
+              , or use the form.
+            </p>
+            <ContactForm />
+          </div>
         </div>
 
         <div ref={earthRef} className="relative h-[350px] w-full md:h-[550px] lg:h-auto">
