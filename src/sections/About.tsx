@@ -6,7 +6,7 @@ const About = () => {
     <section className="section" id="about">
       <h2 className="head-text gradient-text inline-block">About</h2>
 
-      <div className="mt-5 flex flex-col gap-3 text-gray-300">
+      <div className="card mt-5 flex flex-col gap-3 text-gray-300">
         <p>
           I design, build and scale all kinds of applications end to end, from web apps to backend
           services, with TypeScript/Node.js, Go, Python, React and event-driven microservices. My
@@ -23,7 +23,7 @@ const About = () => {
         <h3 className="font-poppins text-xl font-semibold sm:text-3xl">My Skills</h3>
         <div className="mt-10 grid md:grid-cols-2 gap-10">
           {skillGroups.map((group) => (
-            <div key={group.title}>
+            <div key={group.title} className="card">
               <h4 className="text-xl font-bold text-blue-300">{group.title}</h4>
               <p className="mt-2 mb-4 text-gray-300">{group.shipped}</p>
               <ul className="mb-4 flex flex-wrap gap-3 list-none empty:hidden">

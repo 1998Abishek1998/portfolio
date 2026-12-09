@@ -24,7 +24,7 @@ const ProjectCard = ({ project }: { project: (typeof projects)[number] }) => {
       {/* The text only drifts on large screens. */}
       <motion.div
         style={reducedMotion ? {} : { y }}
-        className="flex flex-1 flex-col items-center gap-4 text-center max-lg:!transform-none lg:items-start lg:text-left [&_ul]:justify-center lg:[&_ul]:justify-start"
+        className="card flex flex-1 flex-col items-center gap-4 text-center max-lg:!transform-none lg:items-start lg:text-left [&_ul]:justify-center lg:[&_ul]:justify-start"
       >
         <h3 className="text-2xl lg:text-5xl">{project.title}</h3>
         <p className="text-neutral-400 lg:text-xl">{project.desc}</p>
